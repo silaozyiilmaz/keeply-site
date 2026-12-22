@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Keeply davetiyesi 💌</title>
+  <meta name="description" content="Arkadaşın seni Keeply'ye davet ediyor: kitaplar, filmler, diziler ve tarifler için kişisel arşiv." />
+  <meta property="og:title" content="Keeply'ye davetlisin 💌" />
+  <meta property="og:description" content="Kitaplar, filmler, diziler ve tarifler için sıcak bir kişisel arşiv." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://silaozyiilmaz.github.io/keeply-site/davet/keeply.png" />
+  <link rel="icon" href="keeply.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    main { max-width: 460px; padding-top: 32px; text-align: center; }
+    .icon { width: 88px; height: 88px; border-radius: 20px; }
+    h1 { font-size: 30px; margin-top: 12px; }
+    .code { font: 700 30px/1.3 "Courier New", monospace; letter-spacing: 4px; color: var(--green); margin: 4px 0 8px; user-select: all; -webkit-user-select: all; }
+    .button { display: block; width: 100%; padding: 14px 18px; margin: 12px 0; border: 1.5px solid var(--green); border-radius: 14px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; background: transparent; color: var(--green); }
+    .button.primary { background: var(--green); color: var(--card); }
+    .link { border: 0; background: none; font: inherit; font-size: 15px; color: var(--green); text-decoration: underline; cursor: pointer; padding: 8px; }
+    ol { text-align: left; padding-left: 22px; margin: 0; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <img class="icon" src="keeply.png" alt="Keeply" />
+  <h1>Keeply'ye davetlisin 💌</h1>
+  <p class="muted">Kitapların, filmlerin, dizilerin ve tariflerin için sıcak bir kişisel arşiv. Sevdiklerinizi birbirinize kartpostalla önerin 🌿</p>
+
+  <a class="button primary" href="https://apps.apple.com/app/id6844460073">App Store'dan indir</a>
+
+  <div id="invite" hidden>
+    <a class="button" id="open" href="#">Keeply yüklü, davetiyeyi aç</a>
+    <div class="card">
+      <div class="muted">Davet kodun</div>
+      <div class="code" id="code"></div>
+      <button class="link" id="copy" type="button">Kodu kopyala</button>
+    </div>
+    <div class="card">
+      <ol>
+        <li>Keeply'yi App Store'dan indir.</li>
+        <li>Bu sayfaya dön, “Keeply yüklü, davetiyeyi aç”a dokun.</li>
+        <li>Hesabını aç, arkadaşını otomatik takip edersin.</li>
+      </ol>
+    </div>
+    <p class="muted">Açılmazsa uygulamada <em>Arkadaşlar → + → Kodu yapıştır</em> bölümüne kodu yaz. Davet kodları 7 gün geçerlidir.</p>
+  </div>
+
+  <p id="missing" class="muted" hidden>Bu bağlantıda davet kodu yok. Arkadaşından davetiyeyi yeniden göndermesini iste.</p>
+  <p class="muted">Keeply şimdilik yalnızca iPhone'da.</p>
+</main>
+<script>
+  // Kod adresten okunur (?k=KOD); bu sayfa hiçbir yere veri göndermez.
+  var code = (new URLSearchParams(location.search).get('k') || '').trim().toUpperCase();
+  if (/^[A-Z0-9]{6,12}$/.test(code)) {
+    document.getElementById('code').textContent = code;
+    document.getElementById('open').href = 'myreviews://invite/' + code;
+    document.getElementById('invite').hidden = false;
+    document.getElementById('copy').onclick = function () {
+      var button = this;
+      var done = function (text) { button.textContent = text; };
+      if (!navigator.clipboard) return done('Koda basılı tutup kopyala');
+      navigator.clipboard.writeText(code).then(
+        function () { done('Kopyalandı 🌿'); },
+        function () { done('Koda basılı tutup kopyala'); }
+      );
+    };
+  } else {
+    document.getElementById('missing').hidden = false;
+  }
+</script>
+</body>
+</html>
